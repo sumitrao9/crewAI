@@ -2512,12 +2512,6 @@ def test_create_crew_scaffolds_assistant_instructions(tmp_path, monkeypatch):
     project_root = tmp_path / "my_crew"
     agents_md = (project_root / "AGENTS.md").read_text(encoding="utf-8")
     assert agents_md.index("## Working in this project") < agents_md.index("## Reference")
-    claude_md = (project_root / "CLAUDE.md").read_text(encoding="utf-8")
-    assert "@AGENTS.md" in claude_md.splitlines()
-    cursor_md = (project_root / "CURSOR.md").read_text(encoding="utf-8")
-    assert "@AGENTS.md" in cursor_md.splitlines()
-    gemini_md = (project_root / "GEMINI.md").read_text(encoding="utf-8")
-    assert "@./AGENTS.md" in gemini_md.splitlines()
 
 
 def test_scaffolded_agents_md_tells_assistants_to_keep_observability_on(
@@ -2576,12 +2570,6 @@ def test_json_create_scaffolds_assistant_instructions(tmp_path, monkeypatch):
     assert "### Check every change: evaluate" in agents_md
     assert "crewai-eval:" not in agents_md
     assert "crew.jsonc" in agents_md
-    claude_md = (project_root / "CLAUDE.md").read_text(encoding="utf-8")
-    assert "@AGENTS.md" in claude_md.splitlines()
-    cursor_md = (project_root / "CURSOR.md").read_text(encoding="utf-8")
-    assert "@AGENTS.md" in cursor_md.splitlines()
-    gemini_md = (project_root / "GEMINI.md").read_text(encoding="utf-8")
-    assert "@./AGENTS.md" in gemini_md.splitlines()
 
 
 def test_scaffolded_agents_md_tells_assistants_to_evaluate_with_crewai_eval(

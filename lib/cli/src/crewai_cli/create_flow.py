@@ -8,7 +8,6 @@ from crewai_cli.constants import crewai_extras_for_model, provider_for_model
 from crewai_cli.git import initialize_if_git_available
 from crewai_cli.input_prompt import is_interactive
 from crewai_cli.utils import (
-    copy_assistant_imports,
     copy_assistant_instructions,
     enable_prompt_line_editing,
     get_or_create_project_id,
@@ -250,7 +249,6 @@ def _create_declarative_flow(
         content = content.replace("{{crewai_tools_dependency}}", crewai_dependency)
         dst_file.write_text(content, encoding="utf-8")
 
-    copy_assistant_imports(project_root)
     (package_root / "__init__.py").write_text("", encoding="utf-8")
     for folder in DECLARATIVE_FLOW_FOLDERS:
         (package_root / folder / ".gitkeep").write_text("", encoding="utf-8")

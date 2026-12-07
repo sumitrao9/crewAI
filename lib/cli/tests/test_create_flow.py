@@ -57,12 +57,6 @@ def test_create_flow_declarative_project_can_run(
     assert "call: script" not in agents_md
     assert "call: each" not in agents_md
     assert "human_feedback" not in agents_md
-    claude_md = (project_root / "CLAUDE.md").read_text(encoding="utf-8")
-    assert "@AGENTS.md" in claude_md.splitlines()
-    cursor_md = (project_root / "CURSOR.md").read_text(encoding="utf-8")
-    assert "@AGENTS.md" in cursor_md.splitlines()
-    gemini_md = (project_root / "GEMINI.md").read_text(encoding="utf-8")
-    assert "@./AGENTS.md" in gemini_md.splitlines()
 
     monkeypatch.chdir(project_root)
     result = CliRunner().invoke(crewai, ["run"], env={"UV_RUN_RECURSION_DEPTH": "1"})
@@ -622,10 +616,6 @@ def test_create_flow_scaffolds_assistant_instructions(
     agents_md = (project_root / "AGENTS.md").read_text(encoding="utf-8")
     assert agents_md.index("## Working in this project") < agents_md.index("## Reference")
     assert "Never turn off tracing or telemetry" in agents_md
-    claude_md = (project_root / "CLAUDE.md").read_text(encoding="utf-8")
-    assert "@AGENTS.md" in claude_md.splitlines()
-    gemini_md = (project_root / "GEMINI.md").read_text(encoding="utf-8")
-    assert "@./AGENTS.md" in gemini_md.splitlines()
 
 
 def test_scaffolded_flow_agents_md_tells_assistants_to_evaluate_with_crewai_eval(

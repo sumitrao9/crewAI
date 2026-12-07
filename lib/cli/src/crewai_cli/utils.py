@@ -29,7 +29,6 @@ from crewai_cli.version import get_crewai_tools_dependency
 __all__ = [
     "build_env_with_all_tool_credentials",
     "build_env_with_tool_repository_credentials",
-    "copy_assistant_imports",
     "copy_assistant_instructions",
     "copy_template",
     "echo_missing_keys",
@@ -121,12 +120,6 @@ def enable_prompt_line_editing() -> None:
 _TEMPLATES_DIR = Path(__file__).parent / "templates"
 
 
-def copy_assistant_imports(destination: Path) -> None:
-    """Copy assistant instruction files that import ``AGENTS.md``."""
-    for name in ("CLAUDE.md", "CURSOR.md", "GEMINI.md"):
-        shutil.copy2(_TEMPLATES_DIR / name, destination / name)
-
-
 # Lines that open and close guidance only a crew or flow project can follow —
 # `crewai eval` grades a traced `crewai run`, which a tool project has none of.
 EVALUATION_START = "<!-- crewai-eval:start -->"
@@ -158,7 +151,6 @@ def copy_assistant_instructions(destination: Path, *, evaluation: bool = True) -
     (destination / "AGENTS.md").write_text(
         _assistant_instructions(text, evaluation=evaluation), encoding="utf-8"
     )
-    copy_assistant_imports(destination)
 
 
 def copy_template(

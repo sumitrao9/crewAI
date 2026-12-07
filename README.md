@@ -85,7 +85,6 @@ intelligent automations.
 
 ## Table of contents
 
-- [Build with AI](#build-with-ai)
 - [Why CrewAI?](#why-crewai)
 - [Getting Started](#getting-started)
   - [Learning Resources](#learning-resources)
@@ -106,32 +105,6 @@ intelligent automations.
 - [Telemetry](#telemetry)
 - [License](#license)
 - [Frequently Asked Questions (FAQ)](#frequently-asked-questions-faq)
-
-## Build with AI
-
-Using an AI coding agent? Teach it CrewAI best practices in one command:
-
-**Claude Code:**
-```shell
-/plugin marketplace add crewAIInc/skills
-/plugin install crewai-skills@crewai-plugins
-/reload-plugins
-```
-Four skills that activate automatically when you ask relevant CrewAI questions:
-
-| Skill | When it runs |
-|-------|--------------|
-| `getting-started` | Scaffolding new projects, choosing between `LLM.call()` / `Agent` / `Crew` / `Flow`, wiring `crew.jsonc` / `main.py` |
-| `design-agent` | Configuring agents — role, goal, backstory, tools, LLMs, memory, guardrails |
-| `design-task` | Writing task descriptions, dependencies, structured output (`output_pydantic`, `output_json`), human review |
-| `ask-docs` | Querying the live [CrewAI docs MCP server](https://docs.crewai.com/mcp) for up-to-date API details |
-
-**Cursor, Codex, Windsurf, and others ([skills.sh](https://skills.sh/crewaiinc/skills)):**
-```shell
-npx skills add crewaiinc/skills
-```
-
-This installs the official [CrewAI Skills](https://github.com/crewAIInc/skills) — structured instructions that teach coding agents how to scaffold Flows, configure Crews, design agents and tasks, and follow CrewAI patterns.
 
 ## Why CrewAI?
 
@@ -739,3 +712,24 @@ A: Yes, CrewAI provides extensive beginner-friendly tutorials, courses, and docu
 ### Q: Can CrewAI automate human-in-the-loop workflows?
 
 A: Yes, CrewAI fully supports human-in-the-loop workflows, allowing seamless collaboration between human experts and AI agents for enhanced decision-making.
+
+---
+
+## Product Integration: AI & Automation Platform
+
+**crewAI** is the **orchestration layer** in the AI & Automation Platform (4 repos):
+
+| Repo | Role |
+|---|---|
+| `hound` | Runtime: MCP tools, adaptive token budget, semantic diff, selector healing |
+| **crewAI** (this) | Orchestration: crews, tools, task graphs that consume Hound tools |
+| `python-sdk` | Protocol: clients, servers, transports, typing |
+| `zlibrary-mcp` | Reference server: search, acquisition, receipts, circuit breaker |
+
+**Integration surface:**
+- `crewai-tools` adapter exposing Hound's 7 MCP tools to crewAI crews
+- python-sdk compatibility matrix (SDK version × server version) from zlibrary-mcp conformance tests
+- Shared architecture diagram: protocol → runtime → orchestration → reference server
+- Demo notebook: "Build a research agent crew that browses, extracts, and cites"
+
+**Compatible versions:** `crewAI@fork` + `hound@main` + `python-sdk@main` (adapter in development)
